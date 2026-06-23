@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#25362f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Кошелек" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Кошелек</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Личный бюджет</p>
+          <h1>Кошелек</h1>
+        </div>
+        <button class="round-action" type="button" data-open-add aria-label="Добавить операцию">+</button>
+      </header>
+
+      <main class="app-main">
+        <section class="view is-active" data-view="home" aria-labelledby="homeTitle">
+          <div class="balance-panel">
+            <div>
+              <p class="panel-label">Баланс</p>
+              <p class="balance-value" id="balanceValue">0 ₽</p>
+            </div>
+            <div class="total-grid" aria-label="Итоги">
+              <div>
+                <span>Доходы</span>
+                <strong id="incomeTotal">0 ₽</strong>
+              </div>
+              <div>
+                <span>Расходы</span>
+                <strong id="expenseTotal">0 ₽</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2 id="homeTitle">Последние операции</h2>
+            <button class="text-button" type="button" data-open-add>Добавить</button>
+          </div>
+          <div class="transaction-list" id="transactionList"></div>
+        </section>
+
+        <section class="view" data-view="add" aria-labelledby="addTitle">
+          <div class="section-heading compact">
+            <h2 id="addTitle">Новая операция</h2>
+          </div>
+
+          <form class="entry-form" id="transactionForm" novalidate>
+            <fieldset class="segmented-control" aria-label="Тип операции">
+              <legend class="visually-hidden">Тип операции</legend>
+              <button class="segment is-active" type="button" data-type="expense">Расход</button>
+              <button class="segment" type="button" data-type="income">Доход</button>
+            </fieldset>
+
+            <label class="field" for="amountInput">
+              <span>Сумма, ₽</span>
+              <input id="amountInput" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required />
+            </label>
+
+            <label class="field" for="dateInput">
+              <span>Дата</span>
+              <input id="dateInput" name="date" type="date" required />
+            </label>
+
+            <div class="field-group" id="categorySection">
+              <label class="field" for="categorySelect">
+                <span>Категория</span>
+                <select id="categorySelect" name="category"></select>
+              </label>
+
+              <div class="new-category-row">
+                <label class="visually-hidden" for="categoryInput">Новая категория</label>
+                <input id="categoryInput" type="text" maxlength="28" placeholder="Своя категория" />
+                <button class="secondary-button" type="button" id="addCategoryButton">Добавить</button>
+              </div>
+            </div>
+
+            <label class="field" for="noteInput">
+              <span>Заметка</span>
+              <textarea id="noteInput" name="note" rows="3" maxlength="120" placeholder="Например: кофе, зарплата"></textarea>
+            </label>
+
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+            <button class="primary-button" type="submit">Сохранить операцию</button>
+          </form>
+        </section>
+
+        <section class="view" data-view="stats" aria-labelledby="statsTitle">
+          <div class="section-heading compact">
+            <h2 id="statsTitle">Статистика</h2>
+          </div>
+
+          <fieldset class="segmented-control stats-period" aria-label="Период статистики">
+            <legend class="visually-hidden">Период статистики</legend>
+            <button class="segment" type="button" data-range="week">Неделя</button>
+            <button class="segment is-active" type="button" data-range="month">Месяц</button>
+            <button class="segment" type="button" data-range="custom">Свой</button>
+          </fieldset>
+
+          <div class="custom-range" id="customRange" hidden>
+            <label class="field" for="startDateInput">
+              <span>С</span>
+              <input id="startDateInput" type="date" />
+            </label>
+            <label class="field" for="endDateInput">
+              <span>По</span>
+              <input id="endDateInput" type="date" />
+            </label>
+          </div>
+
+          <div class="stats-summary">
+            <p class="panel-label">Расходы за период</p>
+            <p class="stats-total" id="statsTotal">0 ₽</p>
+          </div>
+
+          <div class="breakdown-list" id="breakdownList"></div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Основная навигация">
+        <button class="tab-button is-active" type="button" data-tab="home" aria-current="page">
+          <span class="tab-icon" aria-hidden="true">⌂</span>
+          <span>Главная</span>
+        </button>
+        <button class="tab-button" type="button" data-tab="add">
+          <span class="tab-icon" aria-hidden="true">+</span>
+          <span>Добавить</span>
+        </button>
+        <button class="tab-button" type="button" data-tab="stats">
+          <span class="tab-icon" aria-hidden="true">▥</span>
+          <span>Статистика</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

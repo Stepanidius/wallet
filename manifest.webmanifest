@@ -1,0 +1,19 @@
+{
+  "name": "Кошелек",
+  "short_name": "Кошелек",
+  "description": "Локальный кошелек для учета доходов и расходов в рублях.",
+  "lang": "ru",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#eef3f0",
+  "theme_color": "#25362f",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

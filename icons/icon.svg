@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Кошелек">
+  <rect width="512" height="512" rx="112" fill="#25362f"/>
+  <path d="M130 171c0-28 23-51 51-51h172c22 0 40 18 40 40v19H181c-18 0-34 6-51 18v-26Z" fill="#d79b32"/>
+  <path d="M106 214c0-35 28-63 63-63h200c35 0 63 28 63 63v127c0 35-28 63-63 63H169c-35 0-63-28-63-63V214Z" fill="#f8faf8"/>
+  <path d="M326 245h108v90H326c-25 0-45-20-45-45s20-45 45-45Z" fill="#2d7c58"/>
+  <circle cx="333" cy="290" r="16" fill="#f8faf8"/>
+  <path d="M158 232h85" stroke="#25362f" stroke-width="22" stroke-linecap="round"/>
+</svg>
